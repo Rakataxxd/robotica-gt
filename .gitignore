@@ -1,0 +1,9 @@
+node_modules/
+dist/
+arduino-cli-bin/
+*.log
+.DS_Store
+Thumbs.db
+gh.exe
+*.bat
+.claude/

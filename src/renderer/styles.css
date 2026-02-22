@@ -1,0 +1,390 @@
+/* ── Reset & Base ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+/* ── Layout principal ── */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.app-header {
+  background: #1565c0;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.app-header .logo {
+  font-size: 24px;
+}
+
+.header-subtitle {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-left: auto;
+}
+
+/* ── Main content ── */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Panel Blockly ── */
+.blockly-panel {
+  flex: 1;
+  position: relative;
+  background: white;
+  border-right: 2px solid #e0e0e0;
+}
+
+.blockly-panel-header {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blockly-wrapper {
+  position: absolute;
+  top: 37px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* ── Panel derecho ── */
+.right-panel {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  flex-shrink: 0;
+}
+
+/* ── Panel de código ── */
+.code-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 2px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.code-panel-header {
+  background: #263238;
+  color: #80cbc4;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.code-panel-header .dot {
+  width: 8px;
+  height: 8px;
+  background: #4caf50;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.code-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #1e272e;
+  padding: 12px;
+}
+
+.code-content pre {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ecf0f1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Sintaxis básica */
+.code-content .kw { color: #c792ea; }
+.code-content .fn { color: #82aaff; }
+.code-content .num { color: #f78c6c; }
+.code-content .cmt { color: #546e7a; font-style: italic; }
+.code-content .str { color: #c3e88d; }
+
+/* ── Panel de acciones ── */
+.actions-panel {
+  padding: 16px;
+  background: white;
+  flex-shrink: 0;
+}
+
+.actions-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.port-detector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  font-size: 12px;
+}
+
+.port-detector .port-label {
+  color: #666;
+  font-weight: 600;
+}
+
+.port-detector .port-value {
+  color: #1565c0;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.port-detector .port-unknown {
+  color: #f57c00;
+}
+
+.btn-refresh-port {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1565c0;
+  font-size: 14px;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.btn-refresh-port:hover { background: #e3f2fd; }
+
+.buttons-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.btn-verify {
+  background: #1565c0;
+  color: white;
+}
+
+.btn-verify:not(:disabled):hover {
+  background: #1976d2;
+}
+
+.btn-upload {
+  background: #2e7d32;
+  color: white;
+}
+
+.btn-upload:not(:disabled):hover {
+  background: #388e3c;
+}
+
+/* ── Panel de progreso / resultado ── */
+.status-panel {
+  margin-top: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.status-panel.hidden { display: none; }
+
+.status-header {
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-body {
+  padding: 10px 12px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: 'Consolas', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Estados */
+.status-panel.compiling {
+  background: #fff3e0;
+  border: 1px solid #ffe0b2;
+}
+.status-panel.compiling .status-header { color: #e65100; background: #ffe0b2; }
+.status-panel.compiling .status-body { color: #bf360c; }
+
+.status-panel.success {
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+}
+.status-panel.success .status-header { color: #1b5e20; background: #c8e6c9; }
+.status-panel.success .status-body { color: #2e7d32; }
+
+.status-panel.error {
+  background: #ffebee;
+  border: 1px solid #ffcdd2;
+}
+.status-panel.error .status-header { color: #b71c1c; background: #ffcdd2; }
+.status-panel.error .status-body { color: #c62828; }
+
+/* ── Progress bar ── */
+.progress-bar-container {
+  height: 4px;
+  background: #ffe0b2;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #ff9800;
+  animation: indeterminate 1.5s infinite;
+  transform-origin: left;
+}
+
+@keyframes indeterminate {
+  0% { transform: scaleX(0); margin-left: 0; }
+  50% { transform: scaleX(0.5); margin-left: 25%; }
+  100% { transform: scaleX(0); margin-left: 100%; }
+}
+
+/* ── Spinner ── */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* ── Blockly customizations ── */
+.blocklyToolboxDiv {
+  background: #f8f9fa !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+.blocklyTreeRow {
+  padding: 8px 16px !important;
+}
+
+.blocklyTreeRow:hover {
+  background: #e3f2fd !important;
+}
+
+.btn-kill {
+  width: 100%;
+  padding: 10px 8px;
+  background: #b71c1c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-kill:not(:disabled):hover {
+  background: #c62828;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.btn-kill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
