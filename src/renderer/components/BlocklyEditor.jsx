@@ -1,30 +1,28 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import Blockly from 'blockly';
 import * as Es from 'blockly/msg/es';
-import '../blocks/ledBlocks';
-import { LED_TOOLBOX } from '../blocks/ledBlocks';
+import { FULL_TOOLBOX } from '../blocks/toolbox';
 import arduinoGenerator from '../blocks/arduinoGenerator';
 
-// Aplicar idioma español (el módulo exporta directamente el objeto de mensajes)
 Blockly.setLocale(Es);
 
 const BLOCKLY_THEME = Blockly.Theme.defineTheme('roboticaGT', {
   base: Blockly.Themes.Classic,
   componentStyles: {
-    workspaceBackgroundColour: '#ffffff',
-    toolboxBackgroundColour: '#f8f9fa',
-    toolboxForegroundColour: '#333333',
-    flyoutBackgroundColour: '#f0f4f8',
-    flyoutForegroundColour: '#333333',
-    flyoutOpacity: 0.95,
-    scrollbarColour: '#cccccc',
-    insertionMarkerColour: '#1565c0',
-    insertionMarkerOpacity: 0.3,
-    scrollbarOpacity: 0.6,
-    cursorColour: '#1565c0',
+    workspaceBackgroundColour: '#0d0a1e',
+    toolboxBackgroundColour: '#13102b',
+    toolboxForegroundColour: '#c4a8e8',
+    flyoutBackgroundColour: '#1a1535',
+    flyoutForegroundColour: '#e0c6ff',
+    flyoutOpacity: 0.98,
+    scrollbarColour: '#7c3aed',
+    insertionMarkerColour: '#a855f7',
+    insertionMarkerOpacity: 0.5,
+    scrollbarOpacity: 0.7,
+    cursorColour: '#c084fc',
   },
   fontStyle: {
-    family: 'Segoe UI, sans-serif',
+    family: 'Segoe UI, system-ui, sans-serif',
     weight: '500',
     size: 13,
   },
@@ -48,13 +46,13 @@ export default function BlocklyEditor({ onCodeChange }) {
     if (!blocklyDiv.current) return;
 
     const workspace = Blockly.inject(blocklyDiv.current, {
-      toolbox: LED_TOOLBOX,
+      toolbox: FULL_TOOLBOX,
       theme: BLOCKLY_THEME,
       grid: {
-        spacing: 20,
-        length: 3,
-        colour: '#e8eef4',
-        snap: true
+        spacing: 24,
+        length: 2,
+        colour: 'rgba(168, 85, 247, 0.1)',
+        snap: true,
       },
       zoom: {
         controls: true,
@@ -76,7 +74,6 @@ export default function BlocklyEditor({ onCodeChange }) {
 
     workspaceRef.current = workspace;
 
-    // Escuchar cambios
     workspace.addChangeListener((event) => {
       if (
         event.type === Blockly.Events.BLOCK_CHANGE ||
@@ -89,10 +86,8 @@ export default function BlocklyEditor({ onCodeChange }) {
       }
     });
 
-    // Generar código inicial (workspace vacío)
     generateCode(workspace);
 
-    // Resize observer
     const observer = new ResizeObserver(() => {
       Blockly.svgResize(workspace);
     });
@@ -105,9 +100,6 @@ export default function BlocklyEditor({ onCodeChange }) {
   }, []); // eslint-disable-line
 
   return (
-    <div
-      ref={blocklyDiv}
-      style={{ width: '100%', height: '100%' }}
-    />
+    <div ref={blocklyDiv} style={{ width: '100%', height: '100%' }} />
   );
 }
