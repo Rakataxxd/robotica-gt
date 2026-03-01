@@ -76,9 +76,10 @@ Blockly.Blocks['keypad_wait'] = {
       .appendField(new Blockly.FieldNumber(3, 0, 39, 1), 'C3')
       .appendField('C4')
       .appendField(new Blockly.FieldNumber(2, 0, 39, 1), 'C4');
-    this.setOutput(true, 'String');
+    this.setPreviousStatement(true, null);
+    this.setNextStatement(true, null);
     this.setColour(INPUT_COLOR);
-    this.setTooltip('Espera hasta que se presione una tecla y la devuelve como texto.');
+    this.setTooltip('Bloquea el programa hasta que se presione una tecla en el teclado 4x4.');
   }
 };
 
@@ -189,7 +190,7 @@ arduinoGenerator['keypad_wait'] = function(block) {
   arduinoGenerator.addGlobal('fn_' + fn,
     `char ${fn}() { char k = 0; while (!k) { k = ${key}.getKey(); delay(10); } return k; }`
   );
-  return [`String(${fn}())`, arduinoGenerator.ORDER_NONE];
+  return `  ${fn}();\n`;
 };
 
 arduinoGenerator['rfid_init'] = function(block) {
