@@ -16,17 +16,17 @@ arduinoGenerator.ORDER_NONE          = 99;
 
 // ── Estado global del generador (se resetea en cada workspaceToCode) ──────────
 arduinoGenerator.includes_  = new Set();
-arduinoGenerator.globals_   = [];
-arduinoGenerator.setupCode_ = [];
+arduinoGenerator.globals_   = new Map();
+arduinoGenerator.setupCode_ = new Map();
 
 arduinoGenerator.addInclude = function(key, line) {
   this.includes_.add(line);
 };
 arduinoGenerator.addGlobal = function(key, line) {
-  if (!this.globals_.includes(line)) this.globals_.push(line);
+  if (!this.globals_.has(key)) this.globals_.set(key, line);
 };
 arduinoGenerator.addSetup = function(key, line) {
-  if (!this.setupCode_.includes(line)) this.setupCode_.push(line);
+  if (!this.setupCode_.has(key)) this.setupCode_.set(key, line);
 };
 
 // ── Función principal ─────────────────────────────────────────────────────────
@@ -35,8 +35,8 @@ arduinoGenerator.workspaceToCode = function(workspace) {
 
   // Resetear estado
   this.includes_  = new Set();
-  this.globals_   = [];
-  this.setupCode_ = [];
+  this.globals_   = new Map();
+  this.setupCode_ = new Map();
 
   // Serial siempre presente
   this.addSetup('serial', '  Serial.begin(115200);');
@@ -63,10 +63,10 @@ arduinoGenerator.workspaceToCode = function(workspace) {
   const includesStr = [...this.includes_].join('\n');
 
   // Ensamblar globals
-  const globalsStr = this.globals_.join('\n');
+  const globalsStr = [...this.globals_.values()].join('\n');
 
   // Ensamblar setup
-  const setupLines = [...this.setupCode_];
+  const setupLines = [...this.setupCode_.values()];
   if (extraSetup.trim()) setupLines.push('\n  // Inicialización', extraSetup.trimEnd());
   const setupBody = setupLines.length ? setupLines.join('\n') : '  // Sin inicialización';
 
@@ -98,6 +98,8 @@ arduinoGenerator.blockToCodeChain = function(block) {
         const r = fn.call(this, cur);
         if (typeof r === 'string') code += r;
         else if (Array.isArray(r)) code += r[0];
+      } else {
+        console.warn(`[RobóticaGT] Sin generador para bloque: ${cur.type}`);
       }
     }
     cur = cur.getNextBlock ? cur.getNextBlock() : null;
@@ -116,7 +118,10 @@ arduinoGenerator.valueToCode = function(block, name, order) {
   const target = block.getInputTargetBlock(name);
   if (!target) return '0';
   const fn = this[target.type];
-  if (!fn) return '0';
+  if (!fn) {
+    console.warn(`[RobóticaGT] Sin generador para value block: ${target.type}`);
+    return '0';
+  }
   const result = fn.call(this, target);
   if (Array.isArray(result)) return result[0];
   if (typeof result === 'string') return result.trim().replace(/;$/, '');
