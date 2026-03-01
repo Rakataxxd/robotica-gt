@@ -345,8 +345,8 @@ arduinoGenerator['servo_sweep'] = function(block) {
   arduinoGenerator.addGlobal('servo_' + pin, `Servo servo_${pin};`);
   arduinoGenerator.addSetup('servo_' + pin, `  servo_${pin}.attach(${pin});`);
   return (
-    `  for (int _a = ${min}; _a <= ${max}; _a += ${paso}) { servo_${pin}.write(_a); delay(${delay}); }\n` +
-    `  for (int _a = ${max}; _a >= ${min}; _a -= ${paso}) { servo_${pin}.write(_a); delay(${delay}); }\n`
+    `  for (int _a_${pin} = ${min}; _a_${pin} <= ${max}; _a_${pin} += ${paso}) { servo_${pin}.write(_a_${pin}); delay(${delay}); }\n` +
+    `  for (int _a_${pin} = ${max}; _a_${pin} >= ${min}; _a_${pin} -= ${paso}) { servo_${pin}.write(_a_${pin}); delay(${delay}); }\n`
   );
 };
 
@@ -359,6 +359,7 @@ arduinoGenerator['motor_dc_speed'] = function(block) {
 
 arduinoGenerator['motor_dc_stop'] = function(block) {
   const pin = block.getFieldValue('PIN');
+  arduinoGenerator.addSetup('pin_mot_' + pin, `  pinMode(${pin}, OUTPUT);`);
   return `  analogWrite(${pin}, 0);\n`;
 };
 

@@ -128,27 +128,4 @@ arduinoGenerator.valueToCode = function(block, name, order) {
   return '0';
 };
 
-// ── Generadores de los bloques existentes (led_on, led_off, wait_ms, loop_forever) ──
-
-arduinoGenerator['led_on'] = function(block) {
-  const pin = block.getFieldValue('PIN');
-  this.addSetup('pin_' + pin, `  pinMode(${pin}, OUTPUT);`);
-  return `  digitalWrite(${pin}, HIGH);\n`;
-};
-
-arduinoGenerator['led_off'] = function(block) {
-  const pin = block.getFieldValue('PIN');
-  this.addSetup('pin_' + pin, `  pinMode(${pin}, OUTPUT);`);
-  return `  digitalWrite(${pin}, LOW);\n`;
-};
-
-arduinoGenerator['wait_ms'] = function(block) {
-  const ms = block.getFieldValue('MS');
-  return `  delay(${ms});\n`;
-};
-
-arduinoGenerator['loop_forever'] = function(block) {
-  return '';
-};
-
 export default arduinoGenerator;
